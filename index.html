@@ -3085,6 +3085,11 @@ body.menu-sorting{-webkit-user-select:none;user-select:none;}
   text-decoration:underline;cursor:pointer;padding:4px 8px;
 }
 .menu-reset[hidden]{display:none;}
+.confirm-msg{white-space:pre-line;}
+.backup-note{margin:6px 0 10px;font-size:12.5px;line-height:1.7;color:var(--ink-soft);}
+.backup-row{display:flex;gap:8px;margin:8px 0;}
+.backup-row .btn-secondary,.backup-row .btn-primary{flex:1;}
+.backup-area{width:100%;box-sizing:border-box;min-height:84px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px;font-size:14px;font-family:inherit;}
 /* iPhoneのアプリ化（ホーム画面に追加）のときだけ：画面の下の余白を広げて、
    一番下を上にスワイプする「アプリを閉じる」動作と、チップやボタンの操作が重ならないようにする */
 html.ios-standalone .pool-bar{padding-bottom:max(46px,calc(env(safe-area-inset-bottom) + 30px));}
@@ -3585,12 +3590,20 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
 <ol><li>上の ◀ ▶ で、年を選びます。</li><li>月ごとに、「給与」と、あれば「賞与など」の金額を入れます。賞与は、もらった月に入れます。</li><li>上の枠に、年収（給与＋賞与）、給与と賞与それぞれの合計、給与の月平均が出ます。</li></ol>
 <p>前の年にも金額が入っているときは、前の年との差も出ます。金額は、入れるたびに自動で保存されます。</p>
 <p>この金額は、この端末の中だけに保存されます。共有コードには含まれないので、人に送ってしまう心配はありません。元に戻す（↶）の対象にもなりません。</p>
+<h2>バックアップ</h2>
+<p>☰ メニューの「バックアップ」で、いまのデータをすべて1つのファイルに書き出して、あとから戻せます。配置、シフト、残業、給料計算、テンプレート、使い方の編集まで、全部が入ります。機種変更や、ブラウザのデータを消すときの備えに使えます。</p>
+<h3>書き出す</h3>
+<ol><li>☰ メニューの「バックアップ」を押します。</li><li>「ファイルに保存・共有」を押して、「ファイルに保存」や、LINE、メールなどを選びます。パソコンでは、ファイルがそのままダウンロードされます。</li></ol>
+<p>「コピー」を押すと、バックアップの内容を文字としてコピーできます。メモアプリなどに貼り付けて残すときに使います。前回の書き出しの日時は、画面に出ます。</p>
+<h3>戻す</h3>
+<ol><li>「バックアップ」の画面で、「ファイルを選ぶ」から、書き出したファイルを選びます。コピーした文字は、下の欄に貼り付けて「貼り付けた内容を読み込む」を押します。</li><li>確認の画面で、配置場所や人の数などが出ます。内容を確かめて、「実行」を押します。</li></ol>
+<p>戻すと、いまのデータは、すべてバックアップの内容に置き換わります。先に、いまのデータも書き出しておくと安心です。バックアップに給料計算の金額も入っているので、ファイルの取り扱いに気をつけてください。</p>
 <h2>着せ替えとデータの保存</h2>
 <h3>着せ替え</h3>
 <p>☰ メニューの「着せ替え」で、画面の見た目を「標準」「シンプル」「サクラ」「墨」など20種類から選べます。変わるのは見た目だけで、配置やシフトの内容には影響しません。</p>
 <h3>データの保存について</h3>
 <p>データは、変更するたびに自動で保存されます。保存ボタンはありません。保存先は使っている端末のブラウザの中だけで、ネットやクラウドには送られません。そのため、次の点に気をつけてください。</p>
-<ul><li>ほかの端末とは同期しません。別のスマホで同じ内容を使うときは、共有コードで送ります。</li><li>ブラウザのデータを消すと、すべて消えます。履歴やWebサイトのデータの消去をするときは注意してください。</li><li>iPhoneでは、ホーム画面に追加して使うのがおすすめです。Safariで開くだけの場合、しばらく使わないとデータが消されることがあります。</li><li>同じ端末で2つ同時に開かないでください。ホーム画面のアプリとブラウザなど、2か所で開いて片方で変更すると、もう片方では保存が止まり、読み直すよう案内が出ます。内容が上書きで消えるのを防ぐためです。</li></ul>
+<ul><li>ほかの端末とは同期しません。別のスマホで同じ内容を使うときは、共有コードで送ります。</li><li>ブラウザのデータを消すと、すべて消えます。履歴やWebサイトのデータの消去をするときは注意してください。消える前に、バックアップで書き出しておくと安心です。</li><li>iPhoneでは、ホーム画面に追加して使うのがおすすめです。Safariで開くだけの場合、しばらく使わないとデータが消されることがあります。</li><li>同じ端末で2つ同時に開かないでください。ホーム画面のアプリとブラウザなど、2か所で開いて片方で変更すると、もう片方では保存が止まり、読み直すよう案内が出ます。内容が上書きで消えるのを防ぐためです。</li></ul>
 <p>保存できなかったときは、画面の上に赤い注意が出ます。そのまま閉じると、変更した内容が消えるので注意してください。</p>
 <h2>困ったとき</h2>
 <table><thead><tr><th>こんなとき</th><th>原因と対処</th></tr></thead><tbody><tr><td>自動配置で、思った場所に置かれない</td><td>その人の「いつもの配置場所」と「確定」を確かめます。確定にしないと、これまでの配置の実績によっては、別の場所に置かれることがあります。</td></tr><tr><td>ネームプレートがつかめない</td><td>縦にすばやく動かすとつかめます。横に動かしたいときは、少し長押ししてから動かします。</td></tr><tr><td>配置を間違えた</td><td>上のバーの ↶ で1つ前に戻せます。</td></tr><tr><td>ある人がボードにも未配置の欄にもいない</td><td>シフト表で休みになっていて、「出勤者だけをボードに表示」がオンになっています。</td></tr><tr><td>休みの人をボードに置けない</td><td>休みの日は配置できません。先にシフト表で休みを外します。</td></tr><tr><td>シフト表のマスを押しても変わらない</td><td>見るだけの状態です。先に名前か日付の見出しを押します。</td></tr><tr><td>シフトの読み込みで「読み込めない組み合わせ」と出た</td><td>同じ人の同じ日が、複数のシートで合っていません。表示された人と日付を、Excelで直します。</td></tr><tr><td>受け取ったコードで一部の人が入らない</td><td>ボードに同じ名前の人や配置場所がいない分は入りません。確認画面に、入らなかった名前が出ます。</td></tr><tr><td>QRコードの読み取りボタンが出ない</td><td>対応していない端末です。コードを貼り付けて受け取ります。</td></tr><tr><td>カメラが使えない</td><td>端末の設定で、ブラウザかアプリにカメラの使用を許可します。</td></tr><tr><td>「ほかの画面で変更されました」と出た</td><td>同じ端末の別の画面で開いています。「読み直す」を押して最新の内容にします。</td></tr><tr><td>画面の上に赤い注意が出た</td><td>保存できていません。端末の空き容量や、ブラウザの設定を確かめます。</td></tr></tbody></table>
@@ -3636,6 +3649,7 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
         <button type="button" class="menu-tile" id="openHelpBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 8h6M9 12h6"/></svg><span>使い方</span></button>
         <button type="button" class="menu-tile" id="openSalaryBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>給料計算</span></button>
         <button type="button" class="menu-tile" id="toggleShiftOnlyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>シフト専用</span></button>
+        <button type="button" class="menu-tile" id="openBackupBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span>バックアップ</span></button>
       </div>
       <p class="menu-caption" id="menuTemplateCaption"></p>
       <p class="menu-hint" style="text-align:center;margin-top:4px;">アイコンを長押しすると、並び替えできます。<button type="button" class="menu-reset" id="menuOrderResetBtn" hidden>元の並びに戻す</button></p>
@@ -5632,6 +5646,125 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
     });
     return added;
   }
+
+  // ---------- バックアップ ----------
+  // 全データ（配置・シフト・残業・給料・テンプレート・説明書の編集など）を、1つのファイルに書き出す／読み込む。
+  var BACKUP_LAST_KEY = "placement-board-lastbackup";
+  function buildBackup(){
+    syncPlacementsToDay();
+    var help = null;
+    try{ help = localStorage.getItem(HELP_KEY); }catch(e){}
+    return { app: "placement-board", version: 1, exportedAt: new Date().toISOString(), state: JSON.parse(JSON.stringify(state)), help: help };
+  }
+  function backupFileName(){
+    var d = new Date(), z = function(n){ return (n < 10 ? "0" : "") + n; };
+    return "配置ボード_バックアップ_" + d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + ".json";
+  }
+  function markBackupDone(){ try{ localStorage.setItem(BACKUP_LAST_KEY, String(Date.now())); }catch(e){} }
+  function lastBackupText(){
+    var t = 0; try{ t = parseInt(localStorage.getItem(BACKUP_LAST_KEY) || "0", 10); }catch(e){}
+    if(!t) return "まだ書き出していません。";
+    var d = new Date(t), z = function(n){ return (n < 10 ? "0" : "") + n; };
+    return "前回の書き出し：" + d.getFullYear() + "/" + z(d.getMonth() + 1) + "/" + z(d.getDate()) + " " + z(d.getHours()) + ":" + z(d.getMinutes());
+  }
+  function summarizeBackup(b){
+    var st = b.state, n = function(o){ return isObj(o) ? Object.keys(o).length : 0; };
+    var lines = [
+      "配置場所 " + (Array.isArray(st.locations) ? st.locations.length : 0) + "か所・人 " + (Array.isArray(st.nameplates) ? st.nameplates.length : 0) + "人",
+      "配置の記録 " + n(st.dayPlacements) + "日分",
+      "休みを入れた人 " + n(st.dayoffs) + "人・残業を入れた人 " + n(st.overtime) + "人",
+      "給料計算 " + n(st.salary) + "年分"
+    ];
+    if(b.exportedAt){ var d = new Date(b.exportedAt); if(!isNaN(d)) lines.push("書き出した日時：" + d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate() + " " + d.getHours() + ":" + (d.getMinutes() < 10 ? "0" : "") + d.getMinutes()); }
+    return lines;
+  }
+  // 読み込んだ文字がバックアップかを調べる。正しければバックアップの中身を返す
+  function parseBackup(text){
+    var b;
+    try{ b = JSON.parse(String(text).trim()); }catch(e){ return null; }
+    if(!isObj(b) || b.app !== "placement-board" || !isObj(b.state)) return null;
+    if(!Array.isArray(b.state.locations) || !Array.isArray(b.state.nameplates)) return null;
+    return b;
+  }
+  function applyBackup(b){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(b.state));
+      if(typeof b.help === "string" && b.help) localStorage.setItem(HELP_KEY, b.help); else localStorage.removeItem(HELP_KEY);
+    }catch(e){
+      openNoticeModal("読み込めませんでした", "端末の空き容量やブラウザの設定を確かめてください。いまのデータは、そのままです。");
+      return;
+    }
+    loaded = false;   // 読み直すまで、いまの内容で上書き保存しない
+    location.reload();
+  }
+  function askRestoreBackup(text){
+    var b = parseBackup(text);
+    if(!b){ openNoticeModal("読み込めませんでした", "配置ボードのバックアップではないようです。書き出したファイルを、そのまま選んでください。"); return; }
+    var msg = "このバックアップを読み込みます。\n" + summarizeBackup(b).join("\n") + "\n\nいまのデータは、すべてこの内容に置き換わります。先に、いまのデータを書き出しておくと安心です。よろしいですか？";
+    openConfirmModal(msg, function(){ applyBackup(b); });
+  }
+  function openBackupModal(){
+    closeTemplateSheet();
+    openModal(function(box){
+      box.innerHTML =
+        '<div class="sheet-header"><span>バックアップ</span></div>' +
+        '<p class="backup-note">いまのデータを、ファイルに書き出せます。機種変更や、ブラウザのデータを消すときの備えに使えます。給料計算の金額も含まれるので、ファイルの取り扱いに気をつけてください。</p>' +
+        '<div class="backup-row"><button class="btn-primary" id="bkSaveBtn" type="button">ファイルに保存・共有</button><button class="btn-secondary" id="bkCopyBtn" type="button">コピー</button></div>' +
+        '<p class="backup-note" id="bkLast"></p>' +
+        '<div class="sheet-divider menu-divider" role="separator"></div>' +
+        '<p class="backup-note" style="margin-top:14px;">書き出したファイルから、データを戻します。</p>' +
+        '<div class="backup-row"><button class="btn-secondary" id="bkPickBtn" type="button">ファイルを選ぶ</button></div>' +
+        '<input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>' +
+        '<textarea class="backup-area" id="bkPaste" placeholder="または、コピーした内容をここに貼り付け" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>' +
+        '<div class="backup-row"><button class="btn-secondary" id="bkPasteBtn" type="button">貼り付けた内容を読み込む</button></div>' +
+        '<div class="modal-actions"><button class="btn-secondary" id="cancelBtn" type="button">閉じる</button></div>';
+      box.querySelector("#bkLast").textContent = lastBackupText();
+      box.querySelector("#cancelBtn").addEventListener("click", closeModal);
+      box.querySelector("#bkSaveBtn").addEventListener("click", function(){
+        var json = JSON.stringify(buildBackup()), name = backupFileName();
+        function download(){
+          var url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+          var a = document.createElement("a"); a.href = url; a.download = name;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+          markBackupDone(); box.querySelector("#bkLast").textContent = lastBackupText();
+        }
+        try{
+          var file = new File([json], name, { type: "application/json" });
+          if(navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share){
+            // スマホでは「ファイルに保存」やLINEなどを選べる共有の画面を出す
+            navigator.share({ files: [file], title: name }).then(function(){ markBackupDone(); box.querySelector("#bkLast").textContent = lastBackupText(); }).catch(function(){});
+            return;
+          }
+        }catch(e){}
+        download();
+      });
+      box.querySelector("#bkCopyBtn").addEventListener("click", function(){
+        var json = JSON.stringify(buildBackup());
+        function done(){ markBackupDone(); box.querySelector("#bkLast").textContent = lastBackupText(); showUndoToast("バックアップをコピーしました"); }
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(json).then(done).catch(function(){ openNoticeModal("コピーできませんでした", "「ファイルに保存・共有」を使ってください。"); });
+        }else{
+          openNoticeModal("コピーできませんでした", "「ファイルに保存・共有」を使ってください。");
+        }
+      });
+      var fileInput = box.querySelector("#bkFile");
+      box.querySelector("#bkPickBtn").addEventListener("click", function(){ fileInput.value = ""; fileInput.click(); });
+      fileInput.addEventListener("change", function(){
+        var f = fileInput.files && fileInput.files[0]; if(!f) return;
+        var r = new FileReader();
+        r.onload = function(){ askRestoreBackup(String(r.result || "")); };
+        r.onerror = function(){ openNoticeModal("読み込めませんでした", "ファイルを開けませんでした。"); };
+        r.readAsText(f);
+      });
+      box.querySelector("#bkPasteBtn").addEventListener("click", function(){
+        var t = box.querySelector("#bkPaste").value;
+        if(!t.trim()){ openNoticeModal("お知らせ", "貼り付ける内容が空です。"); return; }
+        askRestoreBackup(t);
+      });
+    });
+  }
+  document.getElementById("openBackupBtn").addEventListener("click", openBackupModal);
 
   // ---------- メニューのアイコンの並び替え ----------
   // アイコンを長押しして、そのまま動かすと並び替えできる。並び順はこの端末に保存する（state.menuOrder）。
