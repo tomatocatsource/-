@@ -2933,7 +2933,7 @@ body[data-theme="apple"] .btn-ghost{
 .shift-table th.board-col{box-shadow:inset 0 -3px 0 var(--accent);}
 .shift-table .name-col{
   position:sticky;left:0;z-index:1;background:var(--surface);
-  min-width:calc(112px * var(--szn,1));max-width:calc(150px * var(--szn,1));padding:0 10px;text-align:left;
+  min-width:calc(72px * var(--szn,1));max-width:calc(104px * var(--szn,1));padding:0 6px;text-align:left;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;
 }
 .shift-table thead .name-col{z-index:4;cursor:default;}
@@ -2988,9 +2988,10 @@ body[data-theme="apple"] .btn-ghost{
 .shift-table td.shift-cell.in-range{background:rgba(127,127,127,.12);}
 .shift-table td.shift-cell.locked{cursor:default;}
 .shift-table.has-sel td.shift-cell.locked{opacity:.35;}
-.shift-table .name-col .nm-row{display:flex;align-items:baseline;gap:6px;min-width:0;}
+.shift-table .name-col .nm-row{display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.2;min-width:0;}
 .shift-table .name-col .nm{min-width:0;flex:0 1 auto;}
-.shift-table .name-col .off{flex:none;margin-left:auto;font-size:10px;font-weight:600;color:var(--ink-soft);}
+.shift-table .name-col .off .paid{color:var(--accent);margin-left:4px;}
+.shift-table .name-col .off{flex:none;margin-left:0;font-size:10px;font-weight:600;color:var(--ink-soft);}
 .shift-table tbody tr:nth-child(even) .name-col{background:var(--bg);}
 .shift-table tbody tr:nth-child(even) td.shift-cell:not(.on){background:rgba(127,127,127,.045);}
 .shift-table tbody tr:nth-child(even) td.shift-cell.in-range:not(.on){background:rgba(127,127,127,.10);}
@@ -3085,6 +3086,13 @@ body.menu-sorting{-webkit-user-select:none;user-select:none;}
   text-decoration:underline;cursor:pointer;padding:4px 8px;
 }
 .menu-reset[hidden]{display:none;}
+.scale-list{display:flex;flex-direction:column;gap:8px;margin:10px 0;}
+.scale-opt{
+  appearance:none;display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:14px;padding:12px 14px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;
+}
+.scale-opt small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--ink-soft);}
+.scale-opt.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;}
 .confirm-msg{white-space:pre-line;}
 .backup-note{margin:6px 0 10px;font-size:12.5px;line-height:1.7;color:var(--ink-soft);}
 .backup-row{display:flex;gap:8px;margin:8px 0;}
@@ -3557,7 +3565,7 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
 <p>受け取った内容は、名前が同じ人・配置場所にだけ反映されます。名前が少し違うときは近い名前で照合し、確認画面にどの名前と合わせたかが表示されます。</p>
 <table><thead><tr><th>受け取るもの</th><th>読み込んだあと</th></tr></thead><tbody><tr><td>配置</td><td>その日付の配置が置き換わり、ボードがその日付に切り替わる</td></tr><tr><td>テンプレート</td><td>今のテンプレートと置き換わり、すぐにボードへ適用される</td></tr><tr><td>シフト（休み）</td><td>読み込んだ人の、その期間の休みが置き換わる</td></tr><tr><td>残業</td><td>読み込んだ人の、その期間の残業が置き換わる</td></tr></tbody></table>
 <h2>シフト表</h2>
-<p>上のバーの 📅 で開くシフト表では、月ごとに休みと残業を管理できます。上の切り替えで表示を選び、◀ ▶ で月を動かします。名前は、ボードのネームプレートの名前がそのまま使われます。</p>
+<p>上のバーの 📅 で開くシフト表では、月ごとに休みと残業を管理できます。上の切り替えで表示を選び、◀ ▶ で月を動かします。名前は、ボードのネームプレートの名前がそのまま使われます。シフトの表示では、名前の下に、その月の休みの日数（休）と、有給の日数（有）が出ます。有給は、休の数には入りません。</p>
 <table><thead><tr><th>表示</th><th>見られるもの</th><th>入力できるもの</th></tr></thead><tbody><tr><td>シフト</td><td>全員のその月の休み</td><td>休み、日付の印</td></tr><tr><td>残業</td><td>全員のその月の残業時間と合計</td><td>残業時間</td></tr><tr><td>自分</td><td>自分1人の出勤日と休み（カレンダー形式）</td><td>なし（見るだけ）</td></tr></tbody></table>
 <p>表の上には、月の切り替えと、シフト・残業・自分の切り替えだけを出しています。そのほかの操作は、月の右にある「⋯」にまとめてあります。「⋯」を押すと、ファイル読込、コードを送る、コードを受取、文字の大きさ（A−／A＋、5段階。選んだ大きさは保存されます）が出ます。右下の矢印のボタンで、表だけを画面いっぱいに見られます。</p>
 <h3>休みを入れる（シフト）</h3>
@@ -3601,6 +3609,8 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
 <h2>着せ替えとデータの保存</h2>
 <h3>着せ替え</h3>
 <p>☰ メニューの「着せ替え」で、画面の見た目を「標準」「シンプル」「サクラ」「墨」など20種類から選べます。変わるのは見た目だけで、配置やシフトの内容には影響しません。</p>
+<h3>表示の大きさ</h3>
+<p>☰ メニューの「表示の大きさ」で、ボタンや文字など、画面全体の大きさを変えられます。「自動」「標準」「大きめ」「さらに大きく」から選びます。「自動」は、iPhoneだけ少し大きめ、それ以外は標準です。選んだ大きさは保存されます。</p>
 <h3>データの保存について</h3>
 <p>データは、変更するたびに自動で保存されます。保存ボタンはありません。保存先は使っている端末のブラウザの中だけで、ネットやクラウドには送られません。そのため、次の点に気をつけてください。</p>
 <ul><li>ほかの端末とは同期しません。別のスマホで同じ内容を使うときは、共有コードで送ります。</li><li>ブラウザのデータを消すと、すべて消えます。履歴やWebサイトのデータの消去をするときは注意してください。消える前に、バックアップで書き出しておくと安心です。</li><li>iPhoneでは、ホーム画面に追加して使うのがおすすめです。Safariで開くだけの場合、しばらく使わないとデータが消されることがあります。</li><li>同じ端末で2つ同時に開かないでください。ホーム画面のアプリとブラウザなど、2か所で開いて片方で変更すると、もう片方では保存が止まり、読み直すよう案内が出ます。内容が上書きで消えるのを防ぐためです。</li></ul>
@@ -3650,6 +3660,7 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
         <button type="button" class="menu-tile" id="openSalaryBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>給料計算</span></button>
         <button type="button" class="menu-tile" id="toggleShiftOnlyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>シフト専用</span></button>
         <button type="button" class="menu-tile" id="openBackupBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span>バックアップ</span></button>
+        <button type="button" class="menu-tile" id="openUiScaleBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h10v2"/><path d="M9 5v14"/><path d="M7 19h4"/><path d="M14 12v-1h7v1"/><path d="M17.5 11v8"/><path d="M16 19h3"/></svg><span>表示の大きさ</span></button>
       </div>
       <p class="menu-caption" id="menuTemplateCaption"></p>
       <p class="menu-hint" style="text-align:center;margin-top:4px;">アイコンを長押しすると、並び替えできます。<button type="button" class="menu-reset" id="menuOrderResetBtn" hidden>元の並びに戻す</button></p>
@@ -3670,7 +3681,7 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
   "use strict";
 
   var STORAGE_KEY = "placement-board-state-v1";
-  var state = { locations: [], nameplates: [], templates: [], boards: [], currentTemplateName: null, boardDate: null, theme: "default", dayoffs: {}, workMarks: {}, overtime: {}, otAlert: { warn: 40, limit: 45 }, dayPlacements: {}, shiftFilter: false, myName: null, dayMarks: {}, workTimes: {}, nameAliases: {}, salary: {}, menuOrder: [], shiftOnly: false, shiftZoom: null };
+  var state = { locations: [], nameplates: [], templates: [], boards: [], currentTemplateName: null, boardDate: null, theme: "default", dayoffs: {}, workMarks: {}, overtime: {}, otAlert: { warn: 40, limit: 45 }, dayPlacements: {}, shiftFilter: false, myName: null, dayMarks: {}, workTimes: {}, nameAliases: {}, salary: {}, menuOrder: [], shiftOnly: false, shiftZoom: null, uiScale: null };
 
   function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
   function todayISO(){
@@ -3874,7 +3885,7 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
   // 保存のたびに、変更前の状態を控えておく。150ms 以内の連続した変更は1回分にまとまる。
   // 見た目だけの設定（着せ替え・シフト絞り込み）と、給料計算の金額は対象外で、戻しても今の設定のまま。
   var UNDO_LIMIT = 30;
-  var UNDO_SKIP_KEYS = { theme: true, shiftFilter: true, salary: true, menuOrder: true, shiftOnly: true, shiftZoom: true };
+  var UNDO_SKIP_KEYS = { theme: true, shiftFilter: true, salary: true, menuOrder: true, shiftOnly: true, shiftZoom: true, uiScale: true };
   var undoStack = [];
   var lastSnapshot = null;
   function snapshotState(){
@@ -4030,7 +4041,7 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
   function resetStateToDefaults(){
     state.locations = []; state.nameplates = []; state.templates = []; state.boards = [];
     state.currentTemplateName = null; state.boardDate = null; state.theme = "default";
-    state.dayoffs = {}; state.workMarks = {}; state.overtime = {}; state.otAlert = { warn: 40, limit: 45 }; state.dayPlacements = {}; state.shiftFilter = false; state.myName = null; state.dayMarks = {}; state.workTimes = {}; state.nameAliases = {}; state.salary = {}; state.menuOrder = []; state.shiftOnly = false; state.shiftZoom = null;
+    state.dayoffs = {}; state.workMarks = {}; state.overtime = {}; state.otAlert = { warn: 40, limit: 45 }; state.dayPlacements = {}; state.shiftFilter = false; state.myName = null; state.dayMarks = {}; state.workTimes = {}; state.nameAliases = {}; state.salary = {}; state.menuOrder = []; state.shiftOnly = false; state.shiftZoom = null; state.uiScale = null;
   }
   // 読めなかった元データを別のキーへ退避する（最新の2件だけ残す）。失敗したら null。
   function backupCorruptData(raw){
@@ -4217,6 +4228,7 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
         state.workTimes = isObj(parsed.workTimes) ? cleanStoredWorkTimes(parsed.workTimes) : {};
         // ボードの名前 → シフトのExcelでの表記（「佐藤」→「佐藤 花子」など）。残業の読み込みで別人を当てないために使う
         state.shiftOnly = parsed.shiftOnly === true;
+        state.uiScale = (parsed.uiScale === 1 || parsed.uiScale === 1.12 || parsed.uiScale === 1.25) ? parsed.uiScale : null;
         state.shiftZoom = (typeof parsed.shiftZoom === "number" && parsed.shiftZoom >= 0.7 && parsed.shiftZoom <= 2) ? parsed.shiftZoom : null;
         state.menuOrder = Array.isArray(parsed.menuOrder) ? parsed.menuOrder.filter(function(x){ return typeof x === "string"; }).slice(0, 40) : [];
         state.salary = {};
@@ -4276,6 +4288,7 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
     renderAll();
     loaded = true;
     applyMenuOrder();   // メニューのアイコンを、保存した並びにする
+    applyUiScale();
     applyShiftOnlyMode();
     lastSnapshot = snapshotState();   // 元に戻すの起点（開いた時点の状態）
     if(storageBroken) setSaveWarning(true, SAVE_FAIL_MESSAGE);
@@ -5766,6 +5779,65 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
   }
   document.getElementById("openBackupBtn").addEventListener("click", openBackupModal);
 
+  // ---------- 表示の大きさ ----------
+  // 画面全体（ボタンや文字）の大きさを変える。画面の幅（ビューポート）を少し狭くして、全体を拡大して見せる方法。
+  // 「自動」は、iPhoneだけ少し大きめ（1.1倍）。Androidなどは、これまでと同じ大きさのまま。
+  var DEFAULT_VIEWPORT = (document.querySelector('meta[name="viewport"]') || { getAttribute: function(){ return ""; } }).getAttribute("content");
+  function isIOSDevice(){
+    var ua = navigator.userAgent || "";
+    return /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function uiScaleValue(){
+    var v = state.uiScale;
+    if(v === 1 || v === 1.12 || v === 1.25) return v;
+    return isIOSDevice() ? 1.1 : 1;
+  }
+  function applyUiScale(){
+    var meta = document.querySelector('meta[name="viewport"]');
+    if(!meta) return;
+    var sc = uiScaleValue();
+    var short = Math.min(screen.width, screen.height);
+    if(sc === 1 || short > 500){ meta.setAttribute("content", DEFAULT_VIEWPORT); return; }   // タブレット・パソコンは、そのまま
+    var portrait = window.matchMedia ? window.matchMedia("(orientation: portrait)").matches : (window.innerHeight >= window.innerWidth);
+    var base = portrait ? short : Math.max(screen.width, screen.height);
+    meta.setAttribute("content", "width=" + Math.round(base / sc) + ", user-scalable=no");
+  }
+  var uiScaleTimer = null;
+  window.addEventListener("orientationchange", function(){ clearTimeout(uiScaleTimer); uiScaleTimer = setTimeout(applyUiScale, 250); });
+  function openUiScaleModal(){
+    closeTemplateSheet();
+    var OPTIONS = [
+      { v: null, label: "自動", note: "iPhoneは少し大きめ、それ以外は標準にします" },
+      { v: 1, label: "標準", note: "いちばん小さい。たくさん表示できます" },
+      { v: 1.12, label: "大きめ", note: "標準より少し大きく表示します" },
+      { v: 1.25, label: "さらに大きく", note: "文字もボタンも、はっきり大きく表示します" }
+    ];
+    openModal(function(box){
+      box.innerHTML = '<div class="sheet-header"><span>表示の大きさ</span></div>' +
+        '<p class="backup-note">ボタンや文字など、画面全体の大きさを変えます。</p>' +
+        '<div class="scale-list" id="scaleList"></div>' +
+        '<div class="modal-actions"><button class="btn-primary" id="okBtn" type="button">閉じる</button></div>';
+      var list = box.querySelector("#scaleList");
+      function render(){
+        list.innerHTML = "";
+        OPTIONS.forEach(function(o){
+          var b = document.createElement("button");
+          b.type = "button";
+          var cur = (state.uiScale === 1 || state.uiScale === 1.12 || state.uiScale === 1.25) ? state.uiScale : null;
+          b.className = "scale-opt" + (cur === o.v ? " selected" : "");
+          b.innerHTML = escapeHtml(o.label) + '<small>' + escapeHtml(o.note) + '</small>';
+          b.addEventListener("click", function(){
+            state.uiScale = o.v; scheduleSave(); applyUiScale(); render();
+          });
+          list.appendChild(b);
+        });
+      }
+      render();
+      box.querySelector("#okBtn").addEventListener("click", closeModal);
+    });
+  }
+  document.getElementById("openUiScaleBtn").addEventListener("click", openUiScaleModal);
+
   // ---------- メニューのアイコンの並び替え ----------
   // アイコンを長押しして、そのまま動かすと並び替えできる。並び順はこの端末に保存する（state.menuOrder）。
   var menuGrid = document.querySelector("#templateSheet .menu-grid");
@@ -7101,15 +7173,19 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
       shiftPeople.forEach(function(name){ if(!isOff(name, iso)) c++; });   // 出勤 = 全員 − 休み
       cell.textContent = c;
     });
-    // 名前の横：その月の休みの日数
+    // 名前の下：その月の休みの日数（休）と、有給の日数（有）。有給は、休の数には入れず、隣に別に出す
     var y = shiftMonth.y, m = shiftMonth.m, n = daysInMonth(y, m);
     shiftBody.querySelectorAll("tbody th.name-col").forEach(function(th){
       var off = th.querySelector(".off");
       if(!off) return;
       var name = shiftPeople[parseInt(th.dataset.i, 10)];
-      var cnt = 0;
-      for(var d = 1; d <= n; d++){ if(isOff(name, isoOf(y, m, d))) cnt++; }
-      off.textContent = "休" + cnt;
+      var cnt = 0, paid = 0;
+      for(var d = 1; d <= n; d++){
+        var iso = isoOf(y, m, d);
+        if(!isOff(name, iso)) continue;
+        if(offKind(name, iso) === "有") paid++; else cnt++;
+      }
+      off.innerHTML = "休" + cnt + (paid ? ' <span class="paid">有' + paid + '</span>' : "");
     });
   }
 
