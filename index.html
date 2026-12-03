@@ -3139,6 +3139,16 @@ body.shift-only #shiftSheet:not(.table-fs) .shift-fs-wrap > *{flex:none;}
 body.shift-only #shiftSheet:not(.table-fs) .shift-fs-wrap > .shift-scroll{flex:1 1 auto;min-height:0;max-height:none;}
 body.shift-only .shift-toolbar{margin-bottom:6px;gap:10px;}
 body.shift-only .shift-toolbar .date-step.lg{width:34px;height:34px;}
+/* 着せ替えが活きるように、シフト表の余白を透かして、背景（着せ替えの模様や色）が見えるようにする。
+   表の中は読みやすさのために、うっすら白（その着せ替えの地の色）を重ねる */
+@supports (background: color-mix(in srgb, red 50%, blue)){
+  #shiftSheet:not(.table-fs){background:color-mix(in srgb, var(--surface) 84%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+  #shiftOverlay{background:rgba(35,36,31,.28);}
+  #shiftSheet .shift-scroll{background:color-mix(in srgb, var(--surface) 80%, transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+  body.shift-only #shiftOverlay{background:transparent;}
+  body.shift-only #shiftSheet:not(.table-fs){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border:none;}
+  body.shift-only #shiftSheet .shift-scroll{background:color-mix(in srgb, var(--surface) 88%, transparent);border-radius:16px;box-shadow:0 10px 26px -14px rgba(0,0,0,.28);}
+}
 body.shift-only .shift-people-row{margin-bottom:6px;}
 body.shift-only .shift-people-row .help-small-btn{padding:5px 10px;font-size:12.5px;}
 body.shift-only .shift-tools{margin-bottom:6px;}
