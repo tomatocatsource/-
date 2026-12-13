@@ -3154,12 +3154,19 @@ body.shift-only .shift-toolbar .date-step.lg{width:34px;height:34px;}
 /* 着せ替えが活きるように、シフト表の余白を透かして、背景（着せ替えの模様や色）が見えるようにする。
    表の中は読みやすさのために、うっすら白（その着せ替えの地の色）を重ねる */
 @supports (background: color-mix(in srgb, red 50%, blue)){
-  #shiftSheet:not(.table-fs){background:color-mix(in srgb, var(--surface) 84%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
-  #shiftOverlay{background:rgba(35,36,31,.28);}
-  #shiftSheet .shift-scroll{background:color-mix(in srgb, var(--surface) 80%, transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+  #shiftSheet:not(.table-fs){background:color-mix(in srgb, var(--surface) 70%, transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+  #shiftOverlay{background:rgba(35,36,31,.2);}
+  #shiftSheet .shift-scroll{background:color-mix(in srgb, var(--surface) 74%, transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);}
+  /* 配置画面も同じ透け感に：配置場所のカードと、未配置の欄を、うっすら透かす */
+  html body .location-card,html body[data-theme] .location-card,
+  html body .pool-bar,html body[data-theme] .pool-bar{
+    background-color:color-mix(in srgb, var(--surface) 74%, transparent);background-image:none;
+    backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  }
+  html body .add-location-card,html body[data-theme] .add-location-card{background-color:color-mix(in srgb, var(--surface) 50%, transparent);background-image:none;}
   body.shift-only #shiftOverlay{background:transparent;}
   body.shift-only #shiftSheet:not(.table-fs){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border:none;}
-  body.shift-only #shiftSheet .shift-scroll{background:color-mix(in srgb, var(--surface) 88%, transparent);border-radius:16px;box-shadow:0 10px 26px -14px rgba(0,0,0,.28);}
+  body.shift-only #shiftSheet .shift-scroll{background:color-mix(in srgb, var(--surface) 74%, transparent);border-radius:16px;box-shadow:0 10px 26px -14px rgba(0,0,0,.28);}
 }
 body.shift-only .shift-people-row{margin-bottom:6px;}
 body.shift-only .shift-people-row .help-small-btn{padding:5px 10px;font-size:12.5px;}
