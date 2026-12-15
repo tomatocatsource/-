@@ -3086,6 +3086,15 @@ body.menu-sorting{-webkit-user-select:none;user-select:none;}
   text-decoration:underline;cursor:pointer;padding:4px 8px;
 }
 .menu-reset[hidden]{display:none;}
+/* 自動配置の演出：置かれたネームプレートが、ぽんと現れて、星がきらめく */
+@keyframes autoPop{0%{transform:scale(.3);opacity:0;filter:brightness(1.7);}60%{transform:scale(1.18);opacity:1;filter:brightness(1.3);}100%{transform:scale(1);opacity:1;filter:none;}}
+.nameplate-chip.auto-pop{animation:autoPop .5s cubic-bezier(.3,1.5,.5,1) both;}
+@keyframes autoStar{0%{transform:translate(-50%,-50%) scale(0) rotate(0deg);opacity:0;}25%{opacity:1;}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(160deg);opacity:0;}}
+.auto-star{position:fixed;z-index:350;width:17px;height:17px;pointer-events:none;animation:autoStar .85s ease-out both;}
+.auto-star svg{width:100%;height:100%;display:block;fill:currentColor;}
+@keyframes wandSpin{0%{transform:rotate(0) scale(1);}40%{transform:rotate(-28deg) scale(1.28);}100%{transform:rotate(0) scale(1);}}
+#autoPlaceBtn.wand-spin{animation:wandSpin .6s ease-out;}
+@media (prefers-reduced-motion: reduce){.nameplate-chip.auto-pop,.auto-star,#autoPlaceBtn.wand-spin{animation:none !important;}}
 /* 使い方の図（SVG）。色は着せ替えに合わせて変わる */
 #helpContent figure{margin:12px 0;padding:0;text-align:center;}
 #helpContent figure:empty{display:none;}
@@ -6076,6 +6085,43 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
     return res;
   }
 
+  // 自動配置のあとの演出（動きを減らす設定のときは、何もしない）
+  var AUTO_STAR_SVG = '<svg viewBox="-8 -8 16 16" aria-hidden="true"><path d="M0 -8C1 -2 2 -1 8 0C2 1 1 2 0 8C-1 2 -2 1 -8 0C-2 -1 -1 -2 0 -8Z"/></svg>';
+  var AUTO_STAR_COLORS = ["var(--accent)", "#F2C14E", "#F4A3C4", "#8FC1F2"];
+  function playAutoPlaceEffect(ids){
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var wand = document.getElementById("autoPlaceBtn");
+    if(wand){
+      wand.classList.remove("wand-spin"); void wand.offsetWidth; wand.classList.add("wand-spin");
+      setTimeout(function(){ wand.classList.remove("wand-spin"); }, 800);
+    }
+    var stars = 0;
+    ids.forEach(function(id, i){
+      var chip = document.querySelector('.location-card .nameplate-chip[data-nameplate-id="' + id + '"]');
+      if(!chip) return;
+      var delay = Math.min(i * 45, 1100);
+      chip.style.animationDelay = delay + "ms";
+      chip.classList.add("auto-pop");
+      setTimeout(function(){ chip.classList.remove("auto-pop"); chip.style.animationDelay = ""; }, delay + 700);
+      if(stars >= 60) return;
+      var r = chip.getBoundingClientRect();
+      for(var k = 0; k < 3; k++){
+        stars++;
+        var st = document.createElement("div");
+        st.className = "auto-star";
+        st.innerHTML = AUTO_STAR_SVG;
+        st.style.left = (r.left + r.width * (0.2 + 0.3 * k)) + "px";
+        st.style.top = (r.top + r.height * (0.3 + 0.4 * ((k + i) % 2))) + "px";
+        st.style.color = AUTO_STAR_COLORS[(i + k) % AUTO_STAR_COLORS.length];
+        st.style.setProperty("--dx", (Math.random() * 60 - 30).toFixed(0) + "px");
+        st.style.setProperty("--dy", (-18 - Math.random() * 38).toFixed(0) + "px");
+        st.style.animationDelay = (delay + k * 60) + "ms";
+        document.body.appendChild(st);
+        (function(el){ setTimeout(function(){ el.remove(); }, delay + 1200); })(st);
+      }
+    });
+  }
+
   function autoPlaceDay(){
     var iso = state.boardDate;
     if(state.locations.length === 0){ openNoticeModal("お知らせ", "配置場所がありません。先に配置場所を追加してください。"); return; }
@@ -6163,6 +6209,7 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
     // 結果のお知らせ
     var placedCount = cands.length - left.length;
     scheduleSave(); renderAll();
+    playAutoPlaceEffect(cands.filter(function(n){ return left.indexOf(n) === -1; }).map(function(n){ return n.id; }));
     var notes = [];
     if(left.length) notes.push("入りきらなかった人（" + left.length + "人）：" + left.map(function(n){ return n.name; }).join("、") + "。2人・3人タイプの配置場所が満員でした。");
     if(notes.length) openNoticeModal(placedCount + "人を配置しました", notes.join(" "));
