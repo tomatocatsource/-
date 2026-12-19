@@ -199,9 +199,17 @@
   /* ---------- overlays / modal / sheet ---------- */
   .overlay{
     position:fixed;inset:0;background:rgba(35,36,31,.45);
-    display:none;align-items:flex-end;justify-content:center;z-index:100;
+    display:flex;align-items:flex-end;justify-content:center;z-index:100;
+    /* 開く・閉じるときに、なめらかに出入りする（表示/非表示は、display ではなく opacity と visibility で切り替える） */
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .24s ease, visibility 0s linear .3s;
   }
-  .overlay.open{display:flex;}
+  .overlay.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease, visibility 0s linear 0s;}
+  .overlay > .sheet,.overlay > .modal{
+    transform:translateY(36px) scale(.985);opacity:0;
+    transition:transform .34s cubic-bezier(.22,1,.36,1), opacity .24s ease;
+  }
+  .overlay.open > .sheet,.overlay.open > .modal{transform:none;opacity:1;}
   #templateOverlay{z-index:90;}
   #helpOverlay{z-index:105;}
   /* 使い方（ヘルプ）画面 */
@@ -3086,6 +3094,18 @@ body.menu-sorting{-webkit-user-select:none;user-select:none;}
   text-decoration:underline;cursor:pointer;padding:4px 8px;
 }
 .menu-reset[hidden]{display:none;}
+/* 画面の中身を切り替えるときの動き（日付・月の切り替え、表示の切り替え） */
+@keyframes slideInNext{from{opacity:0;transform:translateX(36px);}to{opacity:1;transform:none;}}
+@keyframes slideInPrev{from{opacity:0;transform:translateX(-36px);}to{opacity:1;transform:none;}}
+@keyframes fadeUpIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.anim-next{animation:slideInNext .32s cubic-bezier(.22,1,.36,1) both;}
+.anim-prev{animation:slideInPrev .32s cubic-bezier(.22,1,.36,1) both;}
+.anim-fade{animation:fadeUpIn .28s ease-out both;}
+@media (prefers-reduced-motion: reduce){
+  .overlay,.overlay.open,.overlay > .sheet,.overlay > .modal{transition:none !important;}
+  .anim-next,.anim-prev,.anim-fade{animation:none !important;}
+}
+.stat-total{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
 /* 自動配置の演出：置かれたネームプレートが、ぽんと現れて、星がきらめく */
 @keyframes autoPop{0%{transform:scale(.3);opacity:0;filter:brightness(1.7);}60%{transform:scale(1.18);opacity:1;filter:brightness(1.3);}100%{transform:scale(1);opacity:1;filter:none;}}
 .nameplate-chip.auto-pop{animation:autoPop .5s cubic-bezier(.3,1.5,.5,1) both;}
@@ -4006,6 +4026,7 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
   }
   function setBoardDate(iso){
     if(!iso) return;
+    var boardDir = (loaded && state.boardDate && iso !== state.boardDate) ? (iso > state.boardDate ? "next" : "prev") : null;
     if(iso !== state.boardDate){
       // 日付の切り替えは「元に戻す」の1回分に数えない。直前の変更だけ先に控えておく
       clearTimeout(saveTimer);
@@ -4017,6 +4038,7 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
       scheduleSave();
     }
     renderDateBar(); renderAll();
+    if(boardDir) playAnim(document.querySelector(".board-wrap"), boardDir);
   }
 
   // ---------- 保存データが壊れていたとき ----------
@@ -4918,14 +4940,31 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
   }
 
   // ---------- generic modal ----------
+  // 中身が入れ替わる動き。いまの動きが終わるまでの短いあいだだけ、クラスをつける
+  function playAnim(el, kind){
+    if(!el) return;
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    el.classList.remove("anim-next", "anim-prev", "anim-fade");
+    void el.offsetWidth;   // 同じ動きを、続けて何度でも再生できるようにする
+    el.classList.add("anim-" + kind);
+    clearTimeout(el._animTimer);
+    el._animTimer = setTimeout(function(){ el.classList.remove("anim-next", "anim-prev", "anim-fade"); }, 380);
+  }
+  function animateShiftContent(kind){
+    Array.prototype.forEach.call(document.querySelectorAll("#shiftBody .shift-scroll, #shiftBody .rei-box"), function(el){ playAnim(el, kind); });
+  }
+  var modalToken = 0;
   function openModal(builder){
+    modalToken++;
     modalBox.innerHTML = "";
     builder(modalBox);
     modalOverlay.classList.add("open");
   }
   function closeModal(){
     modalOverlay.classList.remove("open");
-    modalBox.innerHTML = "";
+    // 閉じる動きのあいだは中身を残し、そのあとに空にする（そのあいだに別の画面が開いていたら、何もしない）
+    var token = modalToken;
+    setTimeout(function(){ if(token === modalToken && !modalOverlay.classList.contains("open")) modalBox.innerHTML = ""; }, 340);
   }
   modalOverlay.addEventListener("pointerdown", function(e){ if(e.target === modalOverlay) closeModal(); });
 
@@ -6046,6 +6085,71 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
       content.classList.toggle("open", !open);
     });
   }
+
+  // ---------- 隠しコマンド：「合計◯人」を長押し → 人数に合わせて紙吹雪 ----------
+  var CONFETTI_COLORS = ["#F2C14E", "#F4A3C4", "#8FC1F2", "#9BD8A7", "#C7A8F0", "#F28B6B"];
+  function fireConfetti(){
+    var count = state.nameplates.filter(function(n){ return !!n.locationId && isVisibleOnBoard(n); }).length;
+    if(count === 0) return;
+    showUndoToast("今日は " + count + "人！よろしくお願いします");
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = window.innerWidth, H = window.innerHeight;
+    var cv = document.createElement("canvas");
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;z-index:360;pointer-events:none;";
+    document.body.appendChild(cv);
+    var ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
+    var n = Math.min(300, 20 + count * 14), parts = [];
+    for(var i = 0; i < n; i++){
+      parts.push({
+        x: Math.random() * W, y: -20 - Math.random() * H * 0.5,
+        vx: (Math.random() - 0.5) * 90, vy: 90 + Math.random() * 190,
+        size: 6 + Math.random() * 6, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 9,
+        color: CONFETTI_COLORS[i % CONFETTI_COLORS.length], round: Math.random() < 0.25, sway: Math.random() * 6.28
+      });
+    }
+    var start = performance.now(), last = start, DURATION = 3600;
+    (function frame(now){
+      var dt = Math.min(0.05, (now - last) / 1000); last = now;
+      var t = now - start;
+      ctx.clearRect(0, 0, W, H);
+      var alive = false;
+      parts.forEach(function(p){
+        p.vy += 260 * dt; p.x += (p.vx + Math.sin(p.sway + t / 300) * 30) * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+        if(p.y < H + 20) alive = true; else return;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.globalAlpha = t > DURATION - 700 ? Math.max(0, (DURATION - t) / 700) : 1;
+        ctx.fillStyle = p.color;
+        if(p.round){ ctx.beginPath(); ctx.arc(0, 0, p.size / 2.2, 0, 6.28); ctx.fill(); }
+        else ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        ctx.restore();
+      });
+      if(alive && t < DURATION) requestAnimationFrame(frame); else cv.remove();
+    })(start);
+  }
+  (function(){
+    var bar = document.getElementById("statsBar"), timer = null, sx = 0, sy = 0, justFired = false;
+    function cancel(){ clearTimeout(timer); timer = null; }
+    bar.addEventListener("pointerdown", function(e){
+      if(!(e.target.closest && e.target.closest(".stat-total"))) return;
+      sx = e.clientX; sy = e.clientY; cancel();
+      timer = setTimeout(function(){
+        timer = null; justFired = true; setTimeout(function(){ justFired = false; }, 8000);
+        fireConfetti();
+      }, 650);
+    });
+    bar.addEventListener("pointermove", function(e){ if(timer && (Math.abs(e.clientX - sx) > 12 || Math.abs(e.clientY - sy) > 12)) cancel(); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function(ev){
+      bar.addEventListener(ev, function(){
+        cancel();
+        // 長押しで紙吹雪が出たあと、指を離したときの「押した」扱いを、少しのあいだ無視する
+        if(justFired && ev !== "pointerleave") setTimeout(function(){ justFired = false; }, 400);
+      });
+    });
+    // 長押しのあとは、「合計」を押したときの表示（出勤時間の内訳）を開かない
+    bar.addEventListener("click", function(e){ if(justFired){ e.stopPropagation(); e.preventDefault(); } }, true);
+    bar.addEventListener("contextmenu", function(e){ if(e.target.closest && e.target.closest(".stat-total")) e.preventDefault(); });
+  })();
 
   // ---------- 自動配置 ----------
   // 未配置で出勤の人を、配置場所に振り分ける。考え方:
@@ -9362,7 +9466,7 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
     if(t.closest("#shiftFsBtn")){ setShiftFs(!shiftFs); return; }
     var modeBtn = t.closest(".shift-mode-btn");
     if(modeBtn){
-      if(modeBtn.dataset.mode !== shiftMode){ shiftMode = modeBtn.dataset.mode; renderShiftSheet(true); }
+      if(modeBtn.dataset.mode !== shiftMode){ shiftMode = modeBtn.dataset.mode; renderShiftSheet(true); animateShiftContent("fade"); }
       return;
     }
     if(t.closest("#shiftImportBtn")){ openShiftImportModal("off"); return; }
@@ -9439,6 +9543,7 @@ html body .shift-table td.shift-cell.work-mark{color:#2A7FB8;font-size:13px;font
       shiftMonth = { y: ny, m: nm };
       shiftSelCols = Object.create(null);   // 日付の選択は月をまたがない
       renderShiftSheet(false);
+      animateShiftContent(delta > 0 ? "next" : "prev");
     }
   });
   shiftOverlay.addEventListener("pointerdown", function(e){ if(e.target === shiftOverlay) closeShiftSheet(); });
